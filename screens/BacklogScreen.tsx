@@ -7,12 +7,13 @@ import { useLiveQuery } from "drizzle-orm/expo-sqlite";
 import { desc, eq } from "drizzle-orm";
 import { db } from "../db/client";
 import { useState } from "react";
-import { BacklogStatus } from "../constants/types";
+import { BacklogStatus, STATUS_LABELS } from "../constants/types";
+import BacklogHeader from "../components/BacklogOutput/BacklogHeader";
 
 export default function BacklogScreen() {
   const { theme } = useTheme();
   const styles = makeStyles(theme);
-  const [status, setStatus] = useState<BacklogStatus>("not_own"); 
+  const [status, setStatus] = useState<BacklogStatus>("not_own");
   const { data, error, updatedAt } = useLiveQuery(
     db
       .select()
@@ -22,24 +23,23 @@ export default function BacklogScreen() {
     [status],
   );
 
-  const loading = updatedAt === undefined && !error;
-
-  if (loading) {
-    return (
-      <View style={[styles.container, styles.center]}>
-        <ActivityIndicator size="large" color={theme.colors.accent500} />
-      </View>
-    );
-  }
+  const loading = !updatedAt && !error;
   return (
     <View style={styles.container}>
-      {error ? (
+      <BacklogHeader statusFilter={status} onChange={setStatus} />
+      {loading ? (
+        <View style={styles.center}>
+          <ActivityIndicator size="large" color={theme.colors.accent500} />
+        </View>
+      ) : error ? (
         <View style={styles.center}>
           <Text style={styles.message}>Could not load your backlog</Text>
         </View>
       ) : data.length === 0 ? (
         <View style={styles.center}>
-          <Text style={styles.message}>No games in your backlog yet</Text>
+          <Text style={styles.message}>
+            No games with status "{STATUS_LABELS[status]}" yet
+          </Text>
         </View>
       ) : (
         <BacklogList backlogs={data} />
