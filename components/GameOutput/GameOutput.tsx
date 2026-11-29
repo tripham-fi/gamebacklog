@@ -26,7 +26,7 @@ export default function GameOutput() {
 
   useEffect(() => {
     let cancelled = false;
-    async function loadGames() {
+    async function loadDeals() {
       try {
         setLoading(true);
         setError(null);
@@ -48,7 +48,7 @@ export default function GameOutput() {
       }
     }
 
-    loadGames();
+    loadDeals();
 
     return () => {
       cancelled = true;

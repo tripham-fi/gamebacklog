@@ -1,6 +1,13 @@
 export const BACKLOG_STATUSES = ["not_own", "own", "playing", "completed"] as const;
 export type BacklogStatus = (typeof BACKLOG_STATUSES)[number];
 
+export const STATUS_LABELS: Record<BacklogStatus, string> = {
+  not_own: "Not Own",
+  own: "Own",
+  playing: "Playing",
+  completed: "Completed",
+};
+
 export type RootStackParamList = {
   BacklogOverview: undefined;
   SearchGame: undefined;
