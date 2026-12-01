@@ -1,4 +1,3 @@
-// components/UI/Dropdown.tsx
 import { ReactNode, useState } from "react";
 import {
   FlatList,

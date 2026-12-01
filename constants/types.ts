@@ -1,4 +1,11 @@
-export const BACKLOG_STATUSES = ["not_own", "own", "playing", "completed"] as const;
+import { NavigationProp } from "@react-navigation/native";
+
+export const BACKLOG_STATUSES = [
+  "not_own",
+  "own",
+  "playing",
+  "completed",
+] as const;
 export type BacklogStatus = (typeof BACKLOG_STATUSES)[number];
 
 export const STATUS_LABELS: Record<BacklogStatus, string> = {
@@ -11,7 +18,12 @@ export const STATUS_LABELS: Record<BacklogStatus, string> = {
 export type RootStackParamList = {
   BacklogOverview: undefined;
   SearchGame: undefined;
+  GameDetail: {
+    gameID: string;
+  };
 };
+
+export type StackNavigation = NavigationProp<RootStackParamList>;
 
 export type RootBottomTabsParamList = {
   GameBrowse: undefined;
@@ -43,7 +55,7 @@ export type GameCardData = {
   title: string;
   thumb: string;
   price: number;
-  normalPrice?: number; 
+  normalPrice?: number;
 };
 
 export type GameSearchResult = {
@@ -59,8 +71,29 @@ export type currencyRate = {
   date: Date;
   base: string;
   quote: string;
-  rate: number
-}
+  rate: number;
+};
+
+export type dealInfo = {
+  storeID: string;
+  dealID: string;
+  price: number;
+  retailPrice: number;
+  savings: number;
+};
+
+export type GameDetail = {
+  info: {
+    title: string;
+    steamAppID: string;
+    thumb: string;
+  };
+  cheapestPriceEver: {
+    price: number;
+    date: number;
+  };
+  deals: dealInfo[];
+};
 
 export type ErrorResult = {
   status: number;

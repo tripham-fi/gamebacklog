@@ -26,3 +26,9 @@ export function fromSearchResult(g: GameSearchResult): GameCardData {
     price: Number(g.cheapest),
   };
 }
+
+export function steamHeaderUrl(steamAppID?: string | null) {
+  return steamAppID && steamAppID !== "0"
+    ? `https://cdn.cloudflare.steamstatic.com/steam/apps/${steamAppID}/header.jpg`
+    : null;
+}

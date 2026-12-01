@@ -12,9 +12,10 @@ import { useTheme } from "../../store/theme-context";
 import { GameBacklog } from "../../db/schema";
 import { useCurrency } from "../../store/currency-context";
 import Button from "../UI/Button";
-import { STATUS_LABELS } from "../../constants/types";
+import { StackNavigation, STATUS_LABELS } from "../../constants/types";
 import { removeGame } from "../../db/games";
 import Toast from "react-native-toast-message";
+import { useNavigation } from "@react-navigation/native";
 
 interface BacklogItemProp extends GameBacklog {}
 
@@ -25,6 +26,7 @@ export default function BacklogItem({
   normalPrice,
   gameID,
 }: BacklogItemProp) {
+  const navigation = useNavigation<StackNavigation>();
   const { format } = useCurrency();
   const { theme } = useTheme();
   const styles = makeStyles(theme);
@@ -45,6 +47,12 @@ export default function BacklogItem({
     }
   }
 
+  function pressHandler() {
+    navigation.navigate("GameDetail", {
+      gameID: gameID,
+    });
+  }
+
   function confirmRemove() {
     Alert.alert("Remove game", `Remove "${title}" from your backlog?`, [
       { text: "Cancel", style: "cancel" },
@@ -58,6 +66,7 @@ export default function BacklogItem({
   return (
     <View style={styles.card}>
       <Pressable
+        onPress={pressHandler}
         style={({ pressed }) => [styles.container, pressed && styles.pressed]}
         android_ripple={{ color: "#ccc" }}
       >

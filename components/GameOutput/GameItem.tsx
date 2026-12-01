@@ -6,7 +6,7 @@ import {
   Text,
   View,
 } from "react-native";
-import { GameCardData } from "../../constants/types";
+import { GameCardData, StackNavigation } from "../../constants/types";
 import Button from "../UI/Button";
 import { Theme } from "../../constants/styles";
 import { useTheme } from "../../store/theme-context";
@@ -14,6 +14,7 @@ import { useCurrency } from "../../store/currency-context";
 import { getDiscountedPercentage } from "../../uti/GameUtils";
 import { addGame } from "../../db/games";
 import Toast from "react-native-toast-message";
+import { useNavigation } from "@react-navigation/native";
 
 interface GameItemProp extends GameCardData {}
 
@@ -24,6 +25,7 @@ export default function GameItem({
   thumb,
   gameID,
 }: GameItemProp) {
+  const navigation = useNavigation<StackNavigation>();
   const { format } = useCurrency();
   const { theme } = useTheme();
   const styles = makeStyles(theme);
@@ -50,9 +52,15 @@ export default function GameItem({
       });
     }
   }
+  function pressHandler() {
+    navigation.navigate("GameDetail", {
+      gameID: gameID,
+    });
+  }
   return (
     <View style={styles.card}>
       <Pressable
+        onPress={pressHandler}
         style={({ pressed }) => [styles.container, pressed && styles.pressed]}
         android_ripple={{ color: "#ccc" }}
       >

@@ -18,6 +18,7 @@ import { CurrencyProvider } from "./store/currency-context";
 import DatabaseProvider from "./components/DatabaseProvider";
 import Toast, { BaseToast, ToastConfig } from "react-native-toast-message";
 import { Theme } from "./constants/styles";
+import GameDetailScreen from "./screens/GameDetailScreen";
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 const BottomTabs = createBottomTabNavigator<RootBottomTabsParamList>();
@@ -160,6 +161,13 @@ function AppContent() {
             options={{
               presentation: "card",
               title: "",
+            }}
+          />
+          <Stack.Screen 
+            name="GameDetail"
+            component={GameDetailScreen}
+            options={{
+              presentation: "card"
             }}
           />
         </Stack.Navigator>

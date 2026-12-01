@@ -15,9 +15,15 @@ type Props = {
   children: ReactNode;
   onPress: () => void;
   style?: StyleProp<TextStyle | ViewStyle>;
+  disabled?: boolean;
 };
 
-export default function Button({ children, onPress, style }: Props) {
+export default function Button({
+  children,
+  onPress,
+  style,
+  disabled = false,
+}: Props) {
   const { theme } = useTheme();
   const styles = makeStyles(theme);
   return (
@@ -25,6 +31,7 @@ export default function Button({ children, onPress, style }: Props) {
       <Pressable
         onPress={onPress}
         style={({ pressed }) => pressed && styles.pressed}
+        disabled={disabled}
       >
         <View style={styles.button}>
           <Text style={styles.buttonText}>{children}</Text>
